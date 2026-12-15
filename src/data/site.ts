@@ -6,7 +6,7 @@ export const SUPPORTER = {
   /** Kalimat pembuka sebelum nama pendukung. */
   label: "Didukung oleh",
   /** Nama lembaga pendukung. */
-  name: "Masjid Sadar",
+  name: "Masjid Sadar Sesetan",
   /** Tautan situs/Instagram pendukung (opsional). Kosongkan "" jika tidak ada. */
   url: "",
 };
