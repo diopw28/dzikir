@@ -8,6 +8,7 @@ import {
   ChartIcon,
   GearIcon,
   HandsIcon,
+  HeartIcon,
   HomeIcon,
   TasbihIcon,
 } from "./icons";
@@ -18,6 +19,7 @@ const MAIN_LINKS = [
   { href: "/dzikir", label: "Zikir", Icon: BookIcon },
   { href: "/doa", label: "Doa", Icon: HandsIcon },
   { href: "/statistik", label: "Statistik", Icon: ChartIcon },
+  { href: "/infaq", label: "Infaq", Icon: HeartIcon },
 ];
 
 function isActive(pathname: string, href: string) {
@@ -88,7 +90,7 @@ export function BottomNav() {
       aria-label="Navigasi bawah"
       className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden"
     >
-      <ul className="mx-auto grid max-w-md grid-cols-5">
+      <ul className="mx-auto grid max-w-lg grid-cols-6">
         {MAIN_LINKS.map(({ href, label, Icon }) => {
           const active = isActive(pathname, href);
           return (
@@ -96,12 +98,12 @@ export function BottomNav() {
               <Link
                 href={href}
                 aria-current={active ? "page" : undefined}
-                className={`flex flex-col items-center gap-0.5 py-2 text-[11px] font-medium ${
+                className={`flex flex-col items-center gap-0.5 py-2 text-[10.5px] font-medium ${
                   active ? "text-primary" : "text-muted"
                 }`}
               >
                 <span
-                  className={`grid h-7 w-12 place-items-center rounded-full ${active ? "bg-mint" : ""}`}
+                  className={`grid h-7 w-11 place-items-center rounded-full ${active ? "bg-mint" : ""}`}
                 >
                   <Icon width={22} height={22} />
                 </span>

@@ -4,7 +4,7 @@
 // - Menangani klik notifikasi agar membuka aplikasi.
 // Ubah CACHE_VERSION setiap kali logika file ini diubah.
 
-const CACHE_VERSION = "dzikir-v1";
+const CACHE_VERSION = "dzikir-v2";
 const PRECACHE = [
   "/",
   "/tasbih",
@@ -16,6 +16,8 @@ const PRECACHE = [
   "/dzikir/istighfar",
   "/dzikir/shalawat",
   "/doa",
+  "/infaq",
+  "/images/qris-masjid-sadar.jpg",
   "/statistik",
   "/pengingat",
   "/pengaturan",
@@ -47,7 +49,7 @@ self.addEventListener("fetch", (event) => {
   if (url.origin !== self.location.origin) return;
 
   const isStatic =
-    url.pathname.startsWith("/_next/static/") || url.pathname.startsWith("/icons/") || /\.(woff2?|png|svg)$/.test(url.pathname);
+    url.pathname.startsWith("/_next/static/") || url.pathname.startsWith("/icons/") || /\.(woff2?|png|svg|jpe?g)$/.test(url.pathname);
 
   if (isStatic) {
     event.respondWith(

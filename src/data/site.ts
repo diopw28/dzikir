@@ -10,3 +10,10 @@ export const SUPPORTER = {
   /** Tautan situs/Instagram pendukung (opsional). Kosongkan "" jika tidak ada. */
   url: "",
 };
+
+/** Data QRIS untuk halaman Infaq. Ganti file gambar di public/images/ jika QRIS berubah. */
+export const INFAQ = {
+  recipient: "Yayasan Masjid Sadar",
+  nmid: "ID2024340196649",
+  qrisImage: "/images/qris-masjid-sadar.jpg",
+};
