@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+/* Warna brand DZIKIR */
+@theme {
+  --color-primary: #176b4d;
+  --color-primary-dark: #0f5039;
+  --color-mint: #eaf3ec;
+  --color-cream: #faf9f4;
+  --color-gold: #c5a45d;
+  --color-gold-dark: #8a6d2b;
+  --color-ink: #24352d;
+  --color-muted: #5b6b62;
+  --color-line: #dde7df;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-arabic: var(--font-amiri), "Traditional Arabic", serif;
+}
+
+:root {
+  --arabic-size: 1.75rem;
+}
+html[data-arabic-size="sm"] { --arabic-size: 1.4rem; }
+html[data-arabic-size="md"] { --arabic-size: 1.75rem; }
+html[data-arabic-size="lg"] { --arabic-size: 2.15rem; }
+html[data-arabic-size="xl"] { --arabic-size: 2.6rem; }
+
+html[data-hide-latin="true"] .latin-text { display: none; }
+html[data-hide-translation="true"] .translation-text { display: none; }
+
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.arabic {
+  font-family: var(--font-arabic);
+  direction: rtl;
+  line-height: 2.1;
+  font-size: var(--arabic-size);
+}
+
+/* Fokus keyboard yang jelas untuk aksesibilitas */
+:focus-visible {
+  outline: 3px solid var(--color-gold);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Hormati preferensi pengguna yang meminta animasi minimal */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
