@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Amiri, Inter } from "next/font/google";
 import { AppEffects } from "@/components/AppEffects";
 import { BottomNav, TopBar } from "@/components/Navigation";
+import { SupportedBy } from "@/components/SupportedBy";
 import "./globals.css";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"], display: "swap" });
@@ -59,6 +60,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </main>
         <footer className="hidden border-t border-line py-6 text-center text-xs text-muted md:block">
           DZIKIR — gratis untuk semua, tanpa iklan. Data tersimpan hanya di perangkat Anda.
+          <SupportedBy className="mt-1 text-xs" />
         </footer>
         <BottomNav />
       </body>

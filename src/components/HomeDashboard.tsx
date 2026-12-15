@@ -7,6 +7,7 @@ import { dayOfYear, dayPart, formatLongDate, lastNDays } from "@/lib/date";
 import { totalForDay, useAppData } from "@/lib/storage";
 import { useNow } from "@/lib/useToday";
 import { BookIcon, ChevronRight, HandsIcon, MoonIcon, SunIcon, TasbihIcon } from "./icons";
+import { SupportedBy } from "./SupportedBy";
 import { WeekBars } from "./WeekBars";
 import { Card, ProgressBar, SourceBadge, btnPrimary } from "./ui";
 
@@ -159,6 +160,7 @@ export function HomeDashboard() {
           <BookIcon width={18} height={18} /> Buka Pustaka Zikir
         </Link>
       </Card>
+      <SupportedBy className="text-center md:col-span-2 md:hidden" />
     </div>
   );
 }

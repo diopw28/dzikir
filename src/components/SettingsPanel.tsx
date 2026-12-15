@@ -13,6 +13,7 @@ import {
 import { dateKey } from "@/lib/date";
 import { ConfirmDialog } from "./ConfirmDialog";
 import { InstallButton } from "./InstallButton";
+import { SupportedBy } from "./SupportedBy";
 import { Card, Toggle, btnDanger, btnSecondary } from "./ui";
 
 const SIZES: { id: ArabicSize; label: string }[] = [
@@ -194,6 +195,7 @@ export function SettingsPanel() {
           Versi 1.0 · Gratis untuk semua, tanpa iklan, tanpa sistem pembayaran. Konten zikir dan doa disertai sumber dari
           Al-Qur&apos;an dan hadits. Jika menemukan kekeliruan teks, mohon sampaikan agar dapat segera diperbaiki.
         </p>
+        <SupportedBy className="mt-3" />
       </Card>
 
       <p className="min-h-5 text-center text-sm text-primary" role="status" aria-live="polite">
