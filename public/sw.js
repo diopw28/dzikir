@@ -4,7 +4,7 @@
 // - Menangani klik notifikasi agar membuka aplikasi.
 // Ubah CACHE_VERSION setiap kali logika file ini diubah.
 
-const CACHE_VERSION = "dzikir-v2";
+const CACHE_VERSION = "dzikir-v3";
 const PRECACHE = [
   "/",
   "/tasbih",
@@ -16,6 +16,31 @@ const PRECACHE = [
   "/dzikir/istighfar",
   "/dzikir/shalawat",
   "/doa",
+  "/belajar",
+  "/belajar/hijaiyah",
+  "/belajar/ulang",
+  "/belajar/lancar",
+  "/belajar/metode",
+  "/belajar/pelajaran/huruf-1",
+  "/belajar/pelajaran/huruf-2",
+  "/belajar/pelajaran/huruf-3",
+  "/belajar/pelajaran/huruf-4",
+  "/belajar/pelajaran/huruf-5",
+  "/belajar/pelajaran/huruf-6",
+  "/belajar/pelajaran/huruf-7",
+  "/belajar/pelajaran/huruf-8",
+  "/belajar/pelajaran/kasrah-dhammah",
+  "/belajar/pelajaran/mad",
+  "/belajar/pelajaran/sukun",
+  "/belajar/pelajaran/tanwin",
+  "/belajar/pelajaran/tasydid",
+  "/belajar/pelajaran/alif-lam",
+  "/belajar/pelajaran/waqaf",
+  "/belajar/pelajaran/kata-1",
+  "/belajar/pelajaran/kata-2",
+  "/belajar/pelajaran/kata-3",
+  "/belajar/pelajaran/kata-4",
+  "/belajar/pelajaran/kata-5",
   "/infaq",
   "/images/qris-masjid-sadar.jpg",
   "/statistik",

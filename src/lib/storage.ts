@@ -46,6 +46,14 @@ export type AppData = {
     showLatin: boolean;
     showTranslation: boolean;
   };
+  belajar: {
+    /** Nilai kuis terbaik (0–100) per pelajaran. */
+    nilai: Record<string, number>;
+    /** Jadwal ulang per butir: k = nomor kotak, jatuh = tanggal ulang berikutnya. */
+    kotak: Record<string, { k: number; jatuh: string }>;
+    /** Lama baca (detik) per surah, lima percobaan terakhir. */
+    lancar: Record<string, number[]>;
+  };
 };
 
 export const DEFAULT_REMINDERS: Reminder[] = [
@@ -96,6 +104,7 @@ export function createDefaultData(): AppData {
       showLatin: true,
       showTranslation: true,
     },
+    belajar: { nilai: {}, kotak: {}, lancar: {} },
   };
 }
 
@@ -180,7 +189,26 @@ export function normalizeData(raw: unknown): AppData {
       showLatin: s.showLatin !== false,
       showTranslation: s.showTranslation !== false,
     },
+    belajar: cleanBelajar(raw.belajar),
   };
+}
+
+function cleanBelajar(v: unknown): AppData["belajar"] {
+  const out: AppData["belajar"] = { nilai: {}, kotak: {}, lancar: {} };
+  if (!isObject(v)) return out;
+  if (isObject(v.nilai)) for (const [id, n] of Object.entries(v.nilai)) out.nilai[id] = clampInt(n, 0, 100, 0);
+  if (isObject(v.kotak)) {
+    for (const [id, b] of Object.entries(v.kotak)) {
+      if (!isObject(b) || typeof b.jatuh !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(b.jatuh)) continue;
+      out.kotak[id] = { k: clampInt(b.k, 0, 5, 0), jatuh: b.jatuh };
+    }
+  }
+  if (isObject(v.lancar)) {
+    for (const [id, xs] of Object.entries(v.lancar)) {
+      if (Array.isArray(xs)) out.lancar[id] = xs.map((x) => clampInt(x, 0, 86_400, 0)).filter((x) => x > 0).slice(-5);
+    }
+  }
+  return out;
 }
 
 function cleanSessions(v: unknown): Record<string, number> {

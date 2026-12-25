@@ -51,6 +51,20 @@ export const BookIcon = (p: P) => (
   </Base>
 );
 
+export const LearnIcon = (p: P) => (
+  <Base {...p}>
+    <path d="M12 6.5C10 5 7 4.5 3 4.5V18c4 0 7 .5 9 2 2-1.5 5-2 9-2V4.5c-4 0-7 .5-9 2z" />
+    <path d="M12 6.5V20" />
+  </Base>
+);
+
+export const SoundIcon = (p: P) => (
+  <Base {...p}>
+    <path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" />
+    <path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11" />
+  </Base>
+);
+
 export const HandsIcon = (p: P) => (
   <Base {...p}>
     <path d="M7 21v-4.5L4.5 12A2 2 0 0 1 5 9.4l.5-.3L9 14" />

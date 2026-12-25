@@ -1,7 +1,7 @@
 # DZIKIR — Ingat Allah, Setiap Waktu
 
 Aplikasi web (PWA) pengingat zikir harian yang **gratis, tanpa iklan, dan tanpa akun**.
-Versi 1.0 (MVP): Beranda, Tasbih Digital, Pustaka Zikir, Doa Harian, Statistik, Pengingat, Pengaturan.
+Versi 1.0 (MVP): Beranda, Tasbih Digital, Pustaka Zikir, Doa Harian, Belajar Al-Qur'an, Statistik, Pengingat, Pengaturan.
 Semua data tersimpan di **LocalStorage** browser pengguna — tidak ada server/database yang dibutuhkan.
 
 Teknologi: Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS 4 · tanpa API berbayar.
@@ -24,6 +24,7 @@ dzikir/
 │  │  ├─ tasbih/           ← /tasbih
 │  │  ├─ dzikir/           ← /dzikir dan /dzikir/[kategori]
 │  │  ├─ doa/              ← /doa
+│  │  ├─ belajar/          ← /belajar (langkah, hijaiyah, ulang, lancar, metode, pelajaran)
 │  │  ├─ pengingat/        ← /pengingat
 │  │  ├─ statistik/        ← /statistik
 │  │  ├─ pengaturan/       ← /pengaturan
@@ -42,6 +43,10 @@ dzikir/
 
 **Ingin menambah/mengubah zikir atau doa?** Cukup edit `src/data/dzikir.ts` atau `src/data/doa.ts`.
 Setiap bacaan wajib punya `source` (sumber) dan `kind` (`"quran"` atau `"hadits"`).
+
+**Belajar Al-Qur'an:** materi ada di `src/data/belajar.ts`, sedangkan `src/data/belajar-teks.ts` (kata & teks surah)
+dibuat otomatis dari teks Al-Qur'an, jadi jangan diketik ulang manual. Jadwal pengulangan ada di `src/lib/belajar.ts`.
+Audio diputar dari `audio.qurancdn.com` dan `everyayah.com` (butuh internet, tidak disimpan offline).
 
 ---
 
@@ -132,6 +137,8 @@ Uji di **Chrome desktop**, **Chrome Android**, dan **Safari iPhone**.
 - [ ] Muat ulang halaman (refresh) → hitungan & pilihan tetap tersimpan
 - [ ] Pustaka Zikir: 6 kategori terbuka; tombol hitung per bacaan berfungsi dan menambah total harian
 - [ ] Doa Harian: daftar isi melompat ke doa yang dipilih; sumber tampil di setiap doa
+- [ ] Belajar: kuis satu langkah selesai → nilai tersimpan setelah refresh, bacaan muncul di tab Ulang besoknya
+- [ ] Belajar: audio kata & ayat berbunyi; suara suku kata muncul bila HP punya suara Arab
 - [ ] Statistik: total hari ini, 7 hari, 30 hari, beruntun, rincian, riwayat, rekap bulanan benar
 - [ ] Statistik: ubah target pribadi → progres ikut berubah
 - [ ] Pengingat: ubah jam/aktif/pesan, tambah & hapus pengingat → tersimpan setelah refresh

@@ -6,7 +6,7 @@ import { renunganOfTheDay } from "@/data/renungan";
 import { dayOfYear, dayPart, formatLongDate, lastNDays } from "@/lib/date";
 import { totalForDay, useAppData } from "@/lib/storage";
 import { useNow } from "@/lib/useToday";
-import { BookIcon, ChevronRight, HandsIcon, MoonIcon, SunIcon, TasbihIcon } from "./icons";
+import { BookIcon, ChevronRight, HandsIcon, LearnIcon, MoonIcon, SunIcon, TasbihIcon } from "./icons";
 import { SupportedBy } from "./SupportedBy";
 import { WeekBars } from "./WeekBars";
 import { Card, ProgressBar, SourceBadge, btnPrimary } from "./ui";
@@ -122,6 +122,19 @@ export function HomeDashboard() {
             </Link>
           ))}
         </div>
+        <Link
+          href="/belajar"
+          className="mt-3 flex items-center gap-4 rounded-2xl border border-line bg-white p-4 transition-colors hover:bg-mint"
+        >
+          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-mint text-primary">
+            <LearnIcon />
+          </span>
+          <span className="flex-1">
+            <span className="block font-semibold">Belajar baca Al-Qur&apos;an</span>
+            <span className="block text-xs text-muted">Dari huruf hijaiyah sampai lancar, 10 menit sehari</span>
+          </span>
+          <ChevronRight width={20} height={20} className="text-primary" />
+        </Link>
       </section>
 
       {/* Doa hari ini */}

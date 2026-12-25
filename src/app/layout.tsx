@@ -22,9 +22,9 @@ export const metadata: Metadata = {
     template: "%s · DZIKIR",
   },
   description:
-    "DZIKIR adalah aplikasi pengingat zikir harian yang sederhana dan gratis: tasbih digital, zikir pagi-petang, doa harian, statistik, dan pengingat.",
+    "DZIKIR adalah aplikasi pengingat zikir harian yang sederhana dan gratis: tasbih digital, zikir pagi-petang, doa harian, belajar membaca Al-Qur'an, statistik, dan pengingat.",
   applicationName: "DZIKIR",
-  keywords: ["zikir", "dzikir", "tasbih digital", "zikir pagi", "zikir petang", "doa harian", "istighfar", "shalawat"],
+  keywords: ["zikir", "dzikir", "tasbih digital", "zikir pagi", "zikir petang", "doa harian", "belajar hijaiyah", "belajar membaca al-quran", "istighfar", "shalawat"],
   appleWebApp: { capable: true, title: "DZIKIR", statusBarStyle: "default" },
   openGraph: {
     type: "website",

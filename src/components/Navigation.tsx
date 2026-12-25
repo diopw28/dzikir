@@ -10,6 +10,7 @@ import {
   HandsIcon,
   HeartIcon,
   HomeIcon,
+  LearnIcon,
   TasbihIcon,
 } from "./icons";
 
@@ -18,9 +19,13 @@ const MAIN_LINKS = [
   { href: "/tasbih", label: "Tasbih", Icon: TasbihIcon },
   { href: "/dzikir", label: "Zikir", Icon: BookIcon },
   { href: "/doa", label: "Doa", Icon: HandsIcon },
+  { href: "/belajar", label: "Belajar", Icon: LearnIcon },
   { href: "/statistik", label: "Statistik", Icon: ChartIcon },
   { href: "/infaq", label: "Infaq", Icon: HeartIcon },
 ];
+
+// Di HP hanya muat 6 tombol, jadi Statistik pindah ke ikon di bar atas.
+const BOTTOM_LINKS = MAIN_LINKS.filter((l) => l.href !== "/statistik");
 
 function isActive(pathname: string, href: string) {
   return href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(href + "/");
@@ -58,6 +63,16 @@ export function TopBar() {
 
         <div className="flex items-center gap-1">
           <Link
+            href="/statistik"
+            aria-label="Statistik"
+            aria-current={isActive(pathname, "/statistik") ? "page" : undefined}
+            className={`grid h-10 w-10 place-items-center rounded-full md:hidden ${
+              isActive(pathname, "/statistik") ? "bg-mint text-primary" : "text-ink hover:bg-mint"
+            }`}
+          >
+            <ChartIcon />
+          </Link>
+          <Link
             href="/pengingat"
             aria-label="Pengingat"
             aria-current={isActive(pathname, "/pengingat") ? "page" : undefined}
@@ -91,7 +106,7 @@ export function BottomNav() {
       className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden"
     >
       <ul className="mx-auto grid max-w-lg grid-cols-6">
-        {MAIN_LINKS.map(({ href, label, Icon }) => {
+        {BOTTOM_LINKS.map(({ href, label, Icon }) => {
           const active = isActive(pathname, href);
           return (
             <li key={href}>
